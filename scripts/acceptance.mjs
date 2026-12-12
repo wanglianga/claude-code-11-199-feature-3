@@ -272,6 +272,9 @@ async function main() {
   try {
     await page.goto(BASE_URL, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => Boolean(window.__proofReadback), { timeout: 10_000 });
+    // 应用默认打开「局部更新预演」；六步回读验收先切到「现场回读校样台」。
+    await page.click('#mode-proof');
+    await page.waitForSelector('main.desk[data-ready]', { timeout: 8000 });
 
     for (const step of STEPS) {
       const a = step.actions;
@@ -426,6 +429,10 @@ async function main() {
 
     // —— 重开：两条签认仍可查到，且位置/回读身份完整 ——
     await page.reload({ waitUntil: 'load' });
+    await page.waitForFunction(() => Boolean(window.__proofReadback), { timeout: 10_000 });
+    // 刷新后默认落在「局部更新预演」，切回校样台再查签认持久化。
+    await page.click('#mode-proof');
+    await page.waitForSelector('main.desk[data-ready]', { timeout: 8000 });
     await page.waitForFunction(
       () => {
         const text = document.querySelector('#records')?.textContent ?? '';

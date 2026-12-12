@@ -1,15 +1,16 @@
 {
   "name": "e-paper-proof-desk",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
-  "description": "电子纸展牌现场回读校样（React + TypeScript + Vite）：装向保留、坐标对齐、色槽级签认门禁与画布读回预算",
+  "description": "电子纸展牌校样台：现场回读核对（装向对齐、签认门禁、读回预算）与 A→B 局部更新预演（1..2 矩形、.epd 更新文件、模拟屏交接、3 KiB 预算）",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "acceptance": "node scripts/acceptance.mjs",
-    "verify": "npm run build && node scripts/acceptance.mjs"
+    "acceptance:update": "node scripts/acceptance-update.mjs",
+    "verify": "npm run build && node scripts/acceptance.mjs && node scripts/acceptance-update.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "4.4.1",

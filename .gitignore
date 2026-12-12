@@ -4,6 +4,7 @@ dist/
 .DS_Store
 scripts/shots/
 scripts/acceptance-report.json
+scripts/acceptance-update-report.json
 npm-debug.log*
 # Generated/runtime files excluded from GSB delivery
 **/target/

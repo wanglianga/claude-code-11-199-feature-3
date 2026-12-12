@@ -1,0 +1,149 @@
+/* —— 模式切换与局部更新预演工作台样式（沿用 styles.css 的色板与圆角语言） —— */
+
+.app-shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 14px 18px 28px;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mode-tab {
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.mode-tab.active {
+  background: #274d3a;
+  border-color: #274d3a;
+  color: #f4f8f2;
+}
+
+.mode-tab:focus-visible {
+  outline: 2px solid #2f6f4f;
+  outline-offset: 1px;
+}
+
+.studio .controls {
+  justify-content: space-between;
+}
+
+.control-flow {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.file-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.file-pick input {
+  font: inherit;
+  max-width: 150px;
+}
+
+.studio-board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.metric-line {
+  display: block;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.metric-line.metric-ok {
+  color: var(--ok);
+  border-color: #9cc7ab;
+  background: #eef7f0;
+}
+
+.metric-line.metric-bad {
+  color: var(--bad);
+  border-color: #dfa7ab;
+  background: #fceeee;
+}
+
+.rect-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rect-item {
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid #d7e0d8;
+  background: #f3f7f2;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rect-list .empty {
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 4px 2px;
+}
+
+/* 800×640 验收视口：压缩纵向留白，三块 192px 画布保持同排可辨 */
+@media (min-width: 700px) and (max-height: 700px) {
+  .app-shell {
+    padding-top: 8px;
+  }
+  .mode-tabs {
+    margin-bottom: 8px;
+  }
+  .mode-tab {
+    padding: 6px 14px;
+  }
+  .studio .controls {
+    padding: 8px 12px;
+  }
+  .studio-board {
+    margin-top: 10px;
+    gap: 10px;
+  }
+  .studio-board .canvas-figure {
+    padding: 8px 8px 6px;
+    gap: 4px;
+  }
+  .metric-line {
+    margin-top: 9px;
+    padding: 7px 10px;
+  }
+}
